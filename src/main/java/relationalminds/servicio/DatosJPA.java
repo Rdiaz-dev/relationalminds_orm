@@ -12,7 +12,7 @@ import java.util.List;
 
 public class DatosJPA {
 
-   /* Apartado de clientes */
+    /* Apartado de clientes */
 
     public void addCliente(Cliente c) {
         EntityManager em = Utilidades.getEntityManager();
@@ -38,7 +38,7 @@ public class DatosJPA {
     }
 
 
-   /* Apartado de articulos */
+    /* Apartado de articulos */
 
     public void addArticulo(Articulo a) {
         EntityManager em = Utilidades.getEntityManager();
@@ -64,7 +64,7 @@ public class DatosJPA {
     }
 
 
-   /* Apartado de pedidos */
+    /* Apartado de pedidos */
 
     public void addPedido(Pedido p) {
         EntityManager em = Utilidades.getEntityManager();
@@ -84,6 +84,19 @@ public class DatosJPA {
     public List<Pedido> listarPedidos() {
         EntityManager em = Utilidades.getEntityManager();
         TypedQuery<Pedido> q = em.createQuery("SELECT p FROM Pedido p", Pedido.class);
+        List<Pedido> lista = q.getResultList();
+        em.close();
+        return lista;
+    }
+
+    /* pedidos filtrados por cliente */
+    public List<Pedido> listarPedidosPorCliente(String email) {
+        EntityManager em = Utilidades.getEntityManager();
+        TypedQuery<Pedido> q = em.createQuery(
+                "SELECT p FROM Pedido p WHERE p.cliente.email = :email",
+                Pedido.class
+        );
+        q.setParameter("email", email);
         List<Pedido> lista = q.getResultList();
         em.close();
         return lista;

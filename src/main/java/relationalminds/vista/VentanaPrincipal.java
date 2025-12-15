@@ -32,7 +32,7 @@ public class VentanaPrincipal extends JFrame {
 
         add(panel);
 
-        // Eventos
+        /* eventos */
         btnClientes.addActionListener(e ->
                 new VentanaClientes(this, datos).setVisible(true));
 
